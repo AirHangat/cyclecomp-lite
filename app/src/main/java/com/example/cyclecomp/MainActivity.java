@@ -75,7 +75,10 @@ public class MainActivity extends AppCompatActivity {
         // Konfigurasi osmdroid (wajib sebelum setContentView)
         Context ctx = getApplicationContext();
         Configuration.getInstance().load(ctx, PreferenceManager.getDefaultSharedPreferences(ctx));
-        Configuration.getInstance().setUserAgentValue(getPackageName());
+        // Jangan gunakan getPackageName() karena masih memakai prefix com.example.*
+        Configuration.getInstance().setUserAgentValue(
+        "CycleCompLite/1.0 (https://github.com/AirHangat/cyclecomp-lite)"
+        );
 
         setContentView(R.layout.activity_main);
         initViews();
