@@ -1,5 +1,6 @@
 package com.example.cyclecomp;
 
+import org.osmdroid.tileprovider.tilesource.XYTileSource;
 import android.Manifest;
 import android.content.ComponentName;
 import android.content.Context;
@@ -159,7 +160,19 @@ public class MainActivity extends AppCompatActivity {
 
     private void setupMap() {
         mapView = findViewById(R.id.mapView);
-        mapView.setTileSource(TileSourceFactory.MAPNIK);
+        mapView.setTileSource(new XYTileSource(
+                "CartoVoyager",
+                0,
+                19,
+                256,
+                ".png",
+                new String[]{
+                        "https://a.basemaps.cartocdn.com/rastertiles/voyager/",
+                        "https://b.basemaps.cartocdn.com/rastertiles/voyager/",
+                        "https://c.basemaps.cartocdn.com/rastertiles/voyager/"
+                },
+                "© OpenStreetMap contributors, © CARTO"
+        ));
         mapView.setMultiTouchControls(true);
         mapView.getController().setZoom(16.0);
 
